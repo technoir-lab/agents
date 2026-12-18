@@ -48,6 +48,17 @@
 - Versionless libraries in `io.technoirlab.conventions` resolve to the applied convention's version.
 - [Gradle] Add `gradle-test-kit` to `testImplementation` for [ProjectBuilder helpers](gradle-plugin-modules.md#gradle-unit-tests-and-dependency-helpers), or to `functionalTestImplementation` for runner helpers; it supplements Gradle's own TestKit dependency already supplied to the [functional test suite](gradle-plugin-modules.md#gradle-functional-tests).
 
+## Graphics
+
+| When | Use | Dependencies | Version supplied by |
+|---|---|---|---|
+| [KMP] [JVM] 2D drawing, raster surfaces, and image decoding or encoding | Skiko | `org.jetbrains.skiko:skiko` | Project: declare a shared Skiko version |
+
+- [KMP] Declare Skiko only in source sets whose targets it supports: JVM, JS, WasmJS, iOS, tvOS, macOS, and Linux Native. Its Android artifact is not on Maven Central, and it has no Windows Native or watchOS variant.
+- [JVM] Skiko loads its native library from the `org.jetbrains.skiko:skiko-awt-runtime-<os>-<arch>` artifact, where `<os>` is `linux`, `macos`, or `windows` and `<arch>` is `x64` or `arm64`; `skiko-awt-runtime-all` bundles every platform.
+- [JVM] Add a runtime artifact only to application or test `runtimeOnly` configurations, for each platform the code runs on; a runtime in a library's dependencies forces its platform's native library on consumers.
+- Keep every Skiko artifact on one version; each runtime artifact requires the exact Skiko version it was published with.
+
 ## I/O
 
 | When | Use | Dependencies | Version supplied by |
@@ -150,6 +161,9 @@
 - [Kotlin standard library: Java Duration conversion extension](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/to-kotlin-duration.html)
 - [kotlinx-io: Usage and dependencies](https://github.com/kotlin/kotlinx-io)
 - [Kotlin standard library: Java NIO Path extensions](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io.path/)
+- [Skiko: Supported platforms and JVM runtime artifacts](https://github.com/JetBrains/skiko)
+- [Skiko multiplatform sample: Source-set dependencies](https://github.com/JetBrains/skiko/blob/master/samples/SkiaMultiplatformSample/build.gradle.kts)
+- [Maven Central: Skiko artifacts and published variants](https://central.sonatype.com/namespace/org.jetbrains.skiko)
 - [Clikt: Installation and multiplatform support](https://github.com/ajalt/clikt)
 - [kotlinx.coroutines: Usage and dependencies](https://github.com/Kotlin/kotlinx.coroutines)
 - [Ktor: BOM version alignment](https://ktor.io/docs/client-dependencies.html#using-the-ktor-bom-dependency)
