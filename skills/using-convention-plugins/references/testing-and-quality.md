@@ -4,9 +4,9 @@
 
 ## Kotlin compiler diagnostics
 
-- Reuse the convention's compiler configuration in JVM, KMP, Android, and Gradle plugin modules; the conventions supply Kotlin `2.4.21`, with Gradle plugin language/API levels governed by the [compatibility rules](gradle-plugin-modules.md#gradle-kotlin-compatibility).
+- Reuse the convention's compiler configuration in JVM, KMP, Android, and Gradle plugin modules; the conventions supply Kotlin `2.5.0`, with Gradle plugin language/API levels governed by the [compatibility rules](gradle-plugin-modules.md#gradle-kotlin-compatibility).
 - Extra compiler warnings are enabled with `extraWarnings = true`.
-- The return value checker uses `-Xreturn-value-checker=check`; review warnings for ignored results from marked APIs, including Kotlin standard-library functions. Consumers of compiled libraries do not have to enable the checker.
+- The conventions default `kotlin.returnValueCheckerMode` to `Check`; review warnings for ignored results from marked APIs, including Kotlin standard-library functions. Consumers of compiled libraries do not have to enable the checker.
 - Keep the supplied consistent data-class copy visibility and disabled `NOTHING_TO_INLINE` warning; do not duplicate these compiler flags in module scripts.
 
 ## [JVM] Regular JVM and Gradle plugin tests
