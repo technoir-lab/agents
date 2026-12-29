@@ -4,6 +4,8 @@
 
 - Configure module conventions with `kotlinMultiplatformApplication` or `kotlinMultiplatformLibrary`; declare required targets in `kotlin { ... }`.
 - Use the default hierarchy already applied by the convention; put shared code and dependencies in the narrowest applicable shared source set.
+- For an Android target, also apply `com.android.kotlin.multiplatform.library` and declare `android {}` in `kotlin { ... }`. The convention sets its namespace from `packageName` and defaults `compileSdk` to `37` and `minSdk` to `26`. Do not use `com.android.library` with `androidTarget()`; the conventions do not configure it.
+- Follow the shared [Java version rules](project-setup.md#java-version) for JVM and Android targets.
 - Use KSP's target-specific configurations when adding processors; KSP is already applied.
 - Use the shared [feature switches](build-features.md) for serialization, redaction, BuildConfig, and ABI validation.
 - Follow the [KMP test rules](testing-and-quality.md#kmp-tests-on-all-targets) when adding test source sets.
@@ -36,6 +38,8 @@
 - [KMP library plugin](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/KotlinMultiplatformLibraryConventionPlugin.kt)
 - [KMP library extension name](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/api/kotlin/io/technoirlab/conventions/kotlin/multiplatform/api/KotlinMultiplatformLibraryExtension.kt)
 - [KMP targets, hierarchy, BOMs, ABI, and C interop](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/configuration/KotlinMultiplatform.kt)
+- [KMP conventions: Android target](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/README.md#android-target)
+- [KMP Android target configuration](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/configuration/AndroidTarget.kt)
 - [KMP feature defaults](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/internal/KotlinMultiplatformBuildFeaturesImpl.kt)
 - [KMP benchmark configuration](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/configuration/Benchmarking.kt)
 - [Metro feature wiring](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/configuration/Metro.kt)

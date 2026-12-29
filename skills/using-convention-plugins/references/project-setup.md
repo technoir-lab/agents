@@ -23,10 +23,10 @@
 ## Gradle daemon JVM
 
 - Select a daemon JVM version compatible with the project's Gradle version; preserve existing JVM criteria unless a change is required.
-- Run from the project root after applying the settings convention, which supplies the Foojay toolchain resolver needed to generate JVM download URLs. Example for a Java 21 daemon:
+- Run from the project root after applying the settings convention, which supplies the Foojay toolchain resolver needed to generate JVM download URLs. Example for a Java 25 daemon:
 
 ```shell
-./gradlew updateDaemonJvm --jvm-version=21
+./gradlew updateDaemonJvm --jvm-version=25
 ```
 
 ## Plugin selection
@@ -36,7 +36,7 @@
 - Apply the plugin matching the module's role; use its extension for convention-owned settings.
 - Set the extension's `packageName` explicitly when generated code, entry points, or published APIs require a stable package.
 - Reuse the Kotlin, KSP, KtLint, and Kover plugins already applied by the module convention; configure the supplied extensions when needed.
-- [JVM] Reuse the configured Java 21 toolchain for JVM and Gradle plugin modules unless the project has an explicit compatibility requirement; use the [Android compilation defaults](android.md#android-module-configuration) for Android modules.
+- Reuse the supplied JDK toolchain, and choose the Java version that a module supports using the [Java version rules](#java-version).
 
 | Scope | When | Plugin ID | Extension |
 |---|---|---|---|
@@ -49,6 +49,32 @@
 | [KMP] | Build a multiplatform application | `io.technoirlab.conventions.kotlin-multiplatform-application` | `kotlinMultiplatformApplication` |
 | [KMP] | Build a multiplatform library | `io.technoirlab.conventions.kotlin-multiplatform-library` | `kotlinMultiplatformLibrary` |
 | [Gradle] | Build a Gradle plugin | `io.technoirlab.conventions.gradle-plugin` | `gradlePluginConfig` |
+
+## Java version
+
+- Set `minJavaVersion` in a module's convention extension to the oldest Java version that the module supports. It defaults to `21` in every project type.
+- Raise it only in modules that need a newer JDK API, such as the final version of `java.lang.foreign` from Java 22. Gradle rejects JVM and KMP libraries that need a newer Java version than their consumer, so every module that uses the library in its production code or test fixtures has to raise it too.
+
+```kotlin
+jvmLibrary {
+    minJavaVersion = 25
+}
+```
+
+- Do not configure the Java version through other settings:
+
+| Setting | Reason |
+|---|---|
+| `java.toolchain` | The convention supplies JDK 25, or a newer one if `minJavaVersion` is higher |
+| `options.release` of Java compile tasks | [JVM] [KMP] Locked by the convention; setting it fails the build |
+| `java.sourceCompatibility`, `java.targetCompatibility` | [JVM] [KMP] Java code follows Kotlin's `jvmTarget` instead |
+| `compileOptions` source and target compatibility | [Android] Overwritten with `minJavaVersion` |
+| `jvmTarget` | [JVM] [KMP] Set it only for a single target or compilation that needs a different version. [Android] A value that differs from `minJavaVersion` fails the build |
+
+- Production code and test fixtures that use a JDK API newer than `minJavaVersion` do not compile, except in Android code, where `compileSdk` determines the available API.
+- Do not use API that is in preview in the `minJavaVersion` release. Unlike `javac`, the Kotlin compiler accepts it: code that targets Java 21 compiles against the preview of `java.lang.foreign` without a warning, then fails on Java 22 and later.
+- [JVM] [KMP] Tests compile for the toolchain's JDK and run on it, so they can use libraries that need a newer Java version than the module supports. Passing tests do not show that the module works on its `minJavaVersion`.
+- [JVM] [KMP] Set `minJavaVersion` to the toolchain's version in modules whose Java code uses internal JDK packages through `--add-exports`; `javac` does not support that option when it compiles for an older version.
 
 ## Plugin loading
 
@@ -182,6 +208,12 @@ kotlin.daemon.jvmargs=-Xmx1g -XX:+UseParallelGC
 - [Common plugin implementation](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/main/kotlin/io/technoirlab/conventions/common/CommonConventionPlugin.kt)
 - [Common extension DSL](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/api/kotlin/io/technoirlab/conventions/common/api/CommonExtension.kt)
 - [Java toolchain configuration](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/main/kotlin/io/technoirlab/conventions/common/configuration/Java.kt)
+- [Kotlin compiler configuration](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/main/kotlin/io/technoirlab/conventions/common/configuration/Kotlin.kt)
+- [Test suite configuration](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/main/kotlin/io/technoirlab/conventions/common/configuration/TestSuites.kt)
+- [Common conventions: Java toolchain](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/README.md#java-toolchain)
+- [Android conventions: Java compatibility](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/android-conventions/README.md#shared-behavior)
+- [KMP conventions: Java compatibility](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/README.md#java-compatibility)
+- [JEP 454: Foreign Function & Memory API](https://openjdk.org/jeps/454)
 - [JVM application plugin](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/jvm-conventions/src/main/kotlin/io/technoirlab/conventions/jvm/JvmApplicationConventionPlugin.kt)
 - [JVM library plugin](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/jvm-conventions/src/main/kotlin/io/technoirlab/conventions/jvm/JvmLibraryConventionPlugin.kt)
 - [KMP application plugin](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/kotlin-multiplatform-conventions/src/main/kotlin/io/technoirlab/conventions/kotlin/multiplatform/KotlinMultiplatformApplicationConventionPlugin.kt)

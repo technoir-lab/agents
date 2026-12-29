@@ -6,7 +6,8 @@
 - Reuse the supplied Android Gradle Plugin `9.4.1` and its built-in Kotlin support; do not also apply `org.jetbrains.kotlin.android`.
 - Configure convention-owned properties through `androidApplication` or `androidLibrary`; they are copied to Android's DSL during `finalizeDsl`.
 - Set `packageName` explicitly for a stable Android namespace; its default replaces hyphens and underscores in the project name with dots.
-- Reuse Java 21 source/target compatibility and core-library desugaring; the convention adds `com.android.tools:desugar_jdk_libs`.
+- Follow the shared [Java version rules](project-setup.md#java-version); set `minJavaVersion` instead of `compileOptions` or `jvmTarget`.
+- Reuse the supplied core-library desugaring; the convention adds `com.android.tools:desugar_jdk_libs`.
 
 | Property | Scope | Default |
 |---|---|---|

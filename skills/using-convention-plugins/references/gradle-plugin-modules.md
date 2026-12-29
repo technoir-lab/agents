@@ -7,6 +7,7 @@
 - Apply these rules to modules using `io.technoirlab.conventions.gradle-plugin`.
 - Set `gradlePluginConfig.packageName` explicitly for the plugin's package.
 - Set `gradlePluginConfig.minGradleVersion` to the minimum Gradle version actually supported; the default and lowest supported value is `9.6`.
+- Treat `gradlePluginConfig.minJavaVersion` as the oldest JDK that can run Gradle in builds that apply the plugin; follow the shared [Java version rules](project-setup.md#java-version).
 - Let the convention derive Kotlin compatibility from that minimum, even when building on a newer Gradle version; follow the [Kotlin compatibility rules](#gradle-kotlin-compatibility).
 - Put the plugin's public DSL and API types in `src/api/kotlin`; put implementation in `src/main/kotlin`.
 - Declare API-source-set dependencies in `apiApi`, `apiImplementation`, or `apiCompileOnly`, according to their use.
@@ -41,7 +42,7 @@
 
 ## [Gradle] Unit tests and dependency helpers
 
-- Reuse the convention-provided `testImplementation(gradleKotlinDsl())` for `org.gradle.kotlin.dsl` helpers in unit tests; implementation code retains the compile-only dependency.
+- Reuse the convention-provided `testImplementation(gradleKotlinDsl())` for `org.gradle.kotlin.dsl` helpers in unit tests; implementation code and test fixtures receive a compile-only dependency.
 - Add the [Gradle test helpers](tech-stack.md#gradle-plugin-development) to `testImplementation` when unit tests need ProjectBuilder helpers from `io.technoirlab.gradle.test.kit`:
 
 | Helper | Behavior |
