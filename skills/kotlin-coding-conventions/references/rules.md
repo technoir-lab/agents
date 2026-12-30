@@ -1,7 +1,6 @@
 # Kotlin Style Rules
 
 - Scope: projects within Technoir Lab GitHub organization.
-- Group rules by topic; include a directive and, where applicable, incorrect and correct Kotlin examples.
 
 ## General rules
 
