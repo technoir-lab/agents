@@ -202,12 +202,11 @@ private object ExampleProblems {
 }
 
 @DisableCachingByDefault(because = "Reports diagnostics only")
-internal abstract class ExampleTask : DefaultTask() {
+internal abstract class ExampleTask @Inject constructor(
+    private val problems: Problems,
+) : DefaultTask() {
     @get:Input
     abstract val format: Property<String>
-
-    @get:Inject
-    abstract val problems: Problems
 
     @TaskAction
     fun validate() {
