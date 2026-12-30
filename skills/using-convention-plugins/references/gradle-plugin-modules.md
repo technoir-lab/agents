@@ -25,7 +25,7 @@
 | Public `api` | Lower of Gradle's build-script API level and the compiler default | Lower of Gradle's build-script language level and the compiler default |
 | Implementation and tests | Lower of Gradle's embedded runtime API level and the compiler default | Lower of the next language version after the embedded runtime's version and the compiler default |
 
-- For example, with a compiler default of Kotlin 2.4, an embedded runtime on Kotlin 2.3 allows API level 2.3 and language level 2.4; an embedded runtime on Kotlin 2.4 keeps both levels at 2.4.
+- For example, with a compiler default of Kotlin 2.5, an embedded runtime on Kotlin 2.3 allows API level 2.3 and language level 2.4; an embedded runtime on Kotlin 2.4 allows API level 2.4 and language level 2.5.
 - Keep Kotlin core libraries aligned with the minimum Gradle version's embedded runtime; do not independently pin a newer Kotlin runtime.
 - Keep the API level within that runtime's capabilities even when newer standard-library APIs appear on the compile classpath.
 - Treat support for newer Kotlin language features or metadata separately from standard-library API availability.

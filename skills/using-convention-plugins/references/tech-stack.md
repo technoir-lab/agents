@@ -119,6 +119,7 @@
 |---|---|---|---|
 | [KMP] All targets, including JVM | `kotlin.test` assertions | `org.jetbrains.kotlin:kotlin-test` | Convention-supplied Kotlin BOM |
 | [JVM] Regular JVM application/library projects | AssertJ | `org.assertj:assertj-core` | Project: declare explicitly |
+| [Android] Local unit tests | AssertJ | `org.assertj:assertj-core` | Project: declare explicitly |
 | [Gradle] Gradle plugin projects | AssertJ | `org.assertj:assertj-core` | Project: declare explicitly |
 
 ## Dependency injection

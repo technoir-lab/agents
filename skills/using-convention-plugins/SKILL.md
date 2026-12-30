@@ -30,7 +30,7 @@ description: Apply Technoir Lab conventions when creating, editing, or reviewing
 
 - Tags on headings apply to the entire section; tags on rows or bullets further narrow that scope.
 - Multiple tags apply a rule to each listed scope; module-specific conditions still apply.
-- Leave general build configuration rules untagged; version catalogs, shared feature switches, and project setup apply across project types.
+- Untagged rules, including those for version catalogs, shared feature switches, and project setup, apply across project types.
 
 ## Page index
 

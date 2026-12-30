@@ -3,7 +3,7 @@
 ## [Android] Module configuration
 
 - Select the application or library convention using [plugin selection](project-setup.md#plugin-selection) and configure [plugin loading](project-setup.md#plugin-loading), including Google's plugin repository.
-- Reuse the supplied Android Gradle Plugin `9.4.1` and its built-in Kotlin support; do not also apply `org.jetbrains.kotlin.android`.
+- Reuse the supplied Android Gradle Plugin `9.5.3` and its built-in Kotlin support; do not also apply `org.jetbrains.kotlin.android`.
 - Configure convention-owned properties through `androidApplication` or `androidLibrary`; they are copied to Android's DSL during `finalizeDsl`.
 - Set `packageName` explicitly for a stable Android namespace; its default replaces hyphens and underscores in the project name with dots.
 - Follow the shared [Java version rules](project-setup.md#java-version); set `minJavaVersion` instead of `compileOptions` or `jvmTarget`.
@@ -50,7 +50,7 @@ androidApplication {
 
 - Use the [Android unit-test guidance](testing-and-quality.md#android-local-unit-tests) for JUnit and coverage.
 - Use the supplied [Android library publication](publishing.md) for the release AAR, source and documentation artifacts, and enabled fixtures.
-- These conventions do not configure KMP Android targets, Compose, product flavors, signing, or baseline profiles. Configure required capabilities separately; do not combine these AGP application/library plugins with the Kotlin Multiplatform plugin in the same module.
+- The Android conventions do not configure Compose, product flavors, signing, or baseline profiles; configure required capabilities separately. For Android targets in KMP modules, follow [KMP targets and source sets](multiplatform.md#kmp-targets-and-source-sets); do not combine these AGP application/library plugins with the Kotlin Multiplatform plugin in the same module.
 
 ## References
 

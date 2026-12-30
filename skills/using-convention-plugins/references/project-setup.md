@@ -121,7 +121,7 @@ globalSettings {
 - When an invocation requires an explicit version, pass `-Pproject.version=<version>`; follow [Maven Local version isolation](publishing.md#concurrent-publication) for concurrent publication.
 - Account for the root project's automatic `.root` group suffix when configuring root artifact coordinates.
 - Add dependency repositories and component metadata rules in settings; project-level declarations fail under the settings convention.
-- Reuse Maven Central, Google, and Gradle Plugin Portal repositories already provided; Maven Local is added outside GitHub Actions.
+- The settings convention provides Maven Central, Google, and Gradle Plugin Portal repositories, and Maven Local outside GitHub Actions. Still declare the remote repositories that the project's dependencies come from in the `dependencyResolutionManagement` block, such as `google()` for AndroidX libraries: Dependabot parses the settings file without running Gradle, so it does not see repositories that the convention adds.
 - Use fixed dependency versions where versions are required; the settings convention rejects dynamic and changing versions.
 - Set `globalSettings.develocityUrl` when build scans should use a Develocity server; scan publishing is enabled only when this property is present.
 
@@ -148,10 +148,10 @@ permissions:
 
 steps:
   - name: Checkout
-    uses: actions/checkout@v7.0.1
+    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
   - name: Set up GCP Gradle build cache
-    uses: technoir-lab/actions/setup-gcp-gradle-build-cache@v1.2.1
+    uses: technoir-lab/actions/setup-gcp-gradle-build-cache@8c8181778f5aa2be91230e8c91ae170aa3b74d90 # v1.2.1
 ```
 
 ## Initial Git ignores
@@ -204,6 +204,8 @@ kotlin.daemon.jvmargs=-Xmx1g -XX:+UseParallelGC
 - [Gradle: Plugin version management](https://docs.gradle.org/current/userguide/plugins_intermediate.html#sec:plugin_version_management)
 - [Gradle: Plugin repositories](https://docs.gradle.org/current/userguide/plugins_intermediate.html#sec:plugin_repositories)
 - [Gradle: Centralizing repository declarations](https://docs.gradle.org/current/userguide/centralizing_repositories.html)
+- [Dependabot: Gradle support](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories#gradle)
+- [Dependabot: Gradle repository discovery](https://github.com/dependabot/dependabot-core/blob/main/gradle/lib/dependabot/gradle/file_parser/repositories_finder.rb)
 - [Convention plugins settings example](https://github.com/technoir-lab/convention-plugins/blob/main/settings.gradle.kts)
 - [Common plugin implementation](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/main/kotlin/io/technoirlab/conventions/common/CommonConventionPlugin.kt)
 - [Common extension DSL](https://github.com/technoir-lab/convention-plugins/blob/main/conventions/common-conventions/src/api/kotlin/io/technoirlab/conventions/common/api/CommonExtension.kt)
